@@ -74,6 +74,7 @@ Email_Responder_Agent/
 │   └── index.pkl            # Metadata
 │
 ├── output/                  # 📸 Test input data & screenshots
+|   |── input_data.txt       # Input email text file
 │   ├── Test_input_1/        # Test case 1 outputs
 │   │   ├── 1.png            # Screenshot 1
 │   │   ├── 2.png            # Screenshot 2
@@ -97,12 +98,12 @@ Email_Responder_Agent/
 │       ├── 2.png
 │       ├── 3.png
 │       ├── 4.png
-│       ├── 5.png
-│       └── input_data.txt   # Input email text file
+│       └── 5.png
+│       
 │
 ├── .gitignore               # Git ignore rules
 ├── requirements.txt         # Python dependencies
-└── README.md               # Main documentation
+└── README.md                # Main documentation
 ```
 ## 🚀 Installation
 
@@ -171,185 +172,88 @@ python src/main.py
 ## 🏗️ Architecture
 
 ### System Flow
-
+```
 ┌─────────────────┐
-│ Email Input │
+│ Email Input     │
 └────────┬────────┘
-↓
+         ↓
 ┌─────────────────┐
-│ 1. READ EMAIL │ → Initialize state with email data
+│ 1. READ EMAIL   │ → Initialize state with email data
 └────────┬────────┘
-↓
+         ↓
 ┌─────────────────┐
-│ 2. CLASSIFY │ → LLM: {"category": "Sales", "urgency": 6}
-│ (Gemma 2B) │
+│ 2. CLASSIFY     │ → LLM: {"category": "Sales", "urgency": 6}
+│ (Gemma 2B)      │
 └────────┬────────┘
-↓
-┌────┴─────┐
-│ ROUTING │
-└────┬─────┘
-│
-┌────┼────┬
-↓ ↓ ↓  
- SPAM SALES URG
-END ↓ ↓
-↓ SKIP
-↓ RAG
-↓  
+         ↓
+    ┌────┴─────┐
+    │ ROUTING  │
+    └────┬─────┘
+         │
+    ┌────┼────┬
+    ↓    ↓    ↓  
+   SPAM SALES URG
+    END  ↓     ↓  
+         ↓   SKIP
+         ↓   RAG
+         ↓  
 ┌─────────────────┐
-│ 3. RAG LOOKUP │ → FAISS: Retrieve "20% discount policy"
-│ (FAISS) │
+│ 3. RAG LOOKUP   │ → FAISS: Retrieve "20% discount policy"
+│ (FAISS)         │
 └────────┬────────┘
-↓
+         ↓
 ┌─────────────────┐
-│ 4. DRAFT REPLY │ → LLM: Generate professional response
-│ (Gemma 2B) │
+│ 4. DRAFT REPLY  │ → LLM: Generate professional response
+│ (Gemma 2B)      │
 └────────┬────────┘
-↓
+         ↓
 ┌─────────────────┐
 │ 5. HUMAN REVIEW │ → Show draft → APPROVE/REJECT
-│ (HITL) │ [Workflow pauses here]
+│ (HITL)          │ [Workflow pauses here]
 └────────┬────────┘
-↓
+         ↓
 ┌─────────────────┐
-│ 6. SEND EMAIL │ → ✓ Delivered
+│ 6. SEND EMAIL   │ → ✓ Delivered
 └─────────────────┘
+```
+## 💻 Usage Example
 
-### Full Workflow Example
-
+```
 ======================================================================
 🤖 AI EMAIL AGENT - LANGGRAPH WORKFLOW
 ======================================================================
 
-⚠️ RAG CHECK: Ensure utils/rag_builder.py has been run once
-This creates the FAISS index for knowledge retrieval
-
-======================================================================
-📧 EMAIL INPUT
-======================================================================
-
 📨 Enter sender email: customer@example.com
 
-## 📝 Enter email body (press Enter twice when done):
-
+📝 Enter email body (press Enter twice when done):
 What's your Pro plan pricing for 10 users?
-[Press Enter]
-[Press Enter]
 
 ======================================================================
 🚀 STARTING WORKFLOW
 ======================================================================
 
-Workflow Steps:
-1️⃣ Read Email
-2️⃣ Classify Email (AI)
-3️⃣ RAG Lookup (if needed)
-4️⃣ Draft Reply (AI)
-5️⃣ Human Review (HITL)
-6️⃣ Send Email
+📍 STEP 1: READ EMAIL
+   Sender: customer@example.com
 
----
+📍 STEP 2: CLASSIFY EMAIL
+   ✅ Category: Sales Inquiry (urgency: 6/10)
 
-## 📍 STEP 1: READ EMAIL
+📍 STEP 3: RAG LOOKUP
+   ✅ Context: Pro Plan $150/month per user
 
-Sender: customer@example.com
-Body length: 42 characters
+📍 STEP 4: DRAFT REPLY
+   ✅ Draft generated (450 chars)
 
----
+📍 STEP 5: HUMAN REVIEW
+   👉 Your feedback: APPROVE
 
-## 📍 STEP 2: CLASSIFY EMAIL
-
-📄 LLM Output: {"category": "Sales Inquiry", "urgency": 6, "confidence": 0.90}
-
-✅ Classification:
-Category: Sales Inquiry
-Urgency: 6/10
-Confidence: 90%
-
----
-
-## 📍 STEP 3: RAG LOOKUP
-
-⏳ Searching knowledge base...
-✅ Context retrieved (1089 chars)
-Preview: Pro Plan: $150/month per user...
-
----
-
-## 📍 STEP 4: DRAFT REPLY
-
-⏳ Generating response...
-✅ Draft ready (450 chars)
-
----
-
-## 📍 STEP 5: HUMAN REVIEW (WORKFLOW PAUSES)
+📍 STEP 6: SEND EMAIL
+   ✅ Email sent successfully!
 
 ======================================================================
-👤 HUMAN-IN-THE-LOOP REVIEW
+🎉 WORKFLOW COMPLETE!
 ======================================================================
-
-📊 CLASSIFICATION RESULTS:
-Category: Sales Inquiry
-Urgency: 6/10
-Confidence: 90%
-
-## 📚 RAG CONTEXT USED:
-
-Pro Plan: $150 per user per month
-Features: Priority support, Advanced analytics, API access
-Annual discount: 10% automatic
-
----
-
-# 📝 GENERATED DRAFT:
-
-Dear Customer,
-
-Our Pro Plan is $150 per user per month. For 10 users, that's
-$1,500/month or $16,200/year (10% discount on annual billing).
-
-Features include:
-• Priority 24-hour support
-• Advanced analytics dashboard
-• 500GB storage per user
-• Full API access
-
-Would you like to schedule a demo?
-
-# Best regards
-
-✏️ REVIEW OPTIONS:
-
-1.  Type 'APPROVE' to send the email as-is
-2.  Type 'REJECT' followed by feedback to request revisions
-    Example: REJECT. Make it more casual and mention free trial
-
-👉 Your feedback: APPROVE
-
-======================================================================
-✅ APPROVED - Proceeding to send email...
-======================================================================
-
----
-
-## 📍 STEP 6: SEND EMAIL
-
---- 📧 SENDING EMAIL ---
-To: customer@example.com
-Subject: Re: Your Inquiry
-
----
-
-Dear Customer,
-
-## Our Pro Plan is $150 per user per month...
-
-✅ Email sent to customer@example.com
-
-======================================================================
-🎉 WORKFLOW COMPLETE - Email Sent!
-======================================================================
+```
 
 ### Customization
 
