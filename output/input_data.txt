@@ -1,0 +1,42 @@
+1. 
+
+"From: purchasing@bigcompany.com
+
+Hi there,
+
+We're currently using CompetitorX and evaluating alternatives. 
+What makes your Pro Plan different? What's your pricing compared 
+to similar solutions in the market?
+
+Looking forward to your response.
+Michael Chen
+Procurement Manager"
+
+2. 
+
+"From: user@company.com
+
+Hi,
+
+I'm trying to reset my password but not receiving the reset email. 
+I've checked spam folder. My account email is user@company.com.
+
+Please help!
+David" 
+
+3.
+
+"ceo@startup.com
+
+Hi,
+
+Our payment just failed and our service was suspended. This is 
+affecting our entire team (50 people) who can't work right now!
+
+We have a valid credit card on file. Please reactivate our account 
+IMMEDIATELY and retry payment.
+
+This is costing us thousands per hour!
+
+Richard Thompson
+CEO"

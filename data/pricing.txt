@@ -1,0 +1,42 @@
+# Company Product Pricing & Policy Document - Version 2.1 (Effective 12/01/2025)
+
+---
+
+## Tier 1: Standard Plan
+**Price:** $50 per user per month.
+**Key Features:**
+* Core platform access.
+* Basic analytics dashboard.
+* Email support (48-hour response time SLA).
+* Maximum storage: 50 GB.
+
+---
+
+## Tier 2: Pro Plan (Most Popular)
+**Price:** $150 per user per month.
+**Key Features:**
+* **All Standard features PLUS:**
+* Advanced real-time analytics.
+* Dedicated priority support (24-hour response time SLA).
+* API integration access.
+* Maximum storage: 500 GB.
+* Includes 2 hours of complimentary onboarding consultation.
+
+---
+
+## Tier 3: Enterprise Plan
+**Price:** Custom Quoted (starts at $500 per user per month, volume dependent).
+**Key Features:**
+* **All Pro features PLUS:**
+* Dedicated account manager.
+* SAML/SSO integration.
+* Custom contract and billing options.
+* Maximum storage: Unlimited.
+* Phone support available 24/7.
+
+---
+
+## Discount and Billing Policy
+**Annual Discount:** A **10% discount** is automatically applied to all plans when selecting annual upfront payment.
+**Non-Profit Discount:** We offer a specialized **20% discount** for all verified non-profit organizations. To qualify, organizations must submit their 501(c)(3) documentation.
+**Trial Period:** All new users are eligible for a 14-day free trial on the Pro Plan. No credit card required.

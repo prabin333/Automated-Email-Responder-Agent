@@ -1,0 +1,15 @@
+# Core LangChain and LangGraph for the Agent Workflow
+langchain>=0.2.0
+langgraph
+langchain-core
+install langchain-community
+
+# Structured Output (Pydantic is a dependency of LangChain, but good to ensure)
+pydantic
+
+sentence-transformers 
+torch 
+transformers
+
+# For managing environment variables (recommended)
+python-dotenv
